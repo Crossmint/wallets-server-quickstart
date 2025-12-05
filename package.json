@@ -9,10 +9,10 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@crossmint/client-sdk-react-ui": "2.3.0",
+    "@crossmint/client-sdk-react-ui": "2.6.6",
     "@crossmint/wallets-sdk": "^0.11.3",
     "clsx": "^2.1.1",
-    "next": "15.2.4",
+    "next": "15.2.6",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "tailwind-merge": "^3.0.2",
