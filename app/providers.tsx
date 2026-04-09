@@ -6,13 +6,15 @@ import {
   CrossmintWalletProvider,
 } from "@crossmint/client-sdk-react-ui";
 
-if (!process.env.NEXT_PUBLIC_CROSSMINT_API_KEY) {
-  throw new Error("NEXT_PUBLIC_CROSSMINT_API_KEY is not set");
-}
+const apiKey = process.env.NEXT_PUBLIC_CROSSMINT_API_KEY ?? "";
 
 export function Providers({ children }: { children: React.ReactNode }) {
+  if (!apiKey) {
+    return <>{children}</>;
+  }
+
   return (
-    <CrossmintProvider apiKey={process.env.NEXT_PUBLIC_CROSSMINT_API_KEY || ""}>
+    <CrossmintProvider apiKey={apiKey}>
       <CrossmintAuthProvider
         authModalTitle="Wallets Quickstart"
         loginMethods={["google", "email"]}
@@ -20,9 +22,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
         <CrossmintWalletProvider
           createOnLogin={{
             chain: "base-sepolia",
-            signer: {
+            recovery: {
               type: "email",
-            }
+            },
           }}
         >
           {children}

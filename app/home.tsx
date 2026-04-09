@@ -1,15 +1,16 @@
 "use client";
 
-import { useAuth, useWallet } from "@crossmint/client-sdk-react-ui";
+import { useCrossmintAuth, useWallet } from "@crossmint/client-sdk-react-ui";
 import Image from "next/image";
 import { WalletBalance } from "@/components/balance";
 import { TransferFunds } from "@/components/transfer";
 import { LogoutButton } from "@/components/logout";
 import { LoginButton } from "@/components/login";
+import { TransferActivity } from "@/components/activity";
 
 export function HomeContent() {
   const { wallet, status: walletStatus } = useWallet();
-  const { status: authStatus } = useAuth();
+  const { status: authStatus } = useCrossmintAuth();
 
   const walletAddress = wallet?.address;
   const isLoggedIn = wallet != null && authStatus === "logged-in";
@@ -100,6 +101,7 @@ export function HomeContent() {
           <LogoutButton />
         </div>
         <TransferFunds />
+        <TransferActivity />
       </div>
     </div>
   );

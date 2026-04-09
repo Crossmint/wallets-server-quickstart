@@ -17,13 +17,18 @@
 ## Introduction
 Create and interact with Crossmint wallets creating all transactions on the server side and only using the client to sign with a non-custodial signer.
 
-This quickstart uses Crossmint Auth and uses your email as a signer for that wallet.
+This quickstart uses Crossmint Auth and uses your email as a recovery signer for your wallet, with a device signer auto-initialized for frictionless daily transactions.
 
 **Learn how to:**
-- Create a wallet
+- Create a wallet with the V1 two-tier signer architecture (recovery + device)
 - View its balance for USDC
 - Create a send USDC transaction from the server
 - Sign a transaction with a non-custodial signer on the client
+- View recent transfer activity
+
+## SDK Versions
+- `@crossmint/client-sdk-react-ui`: `4.0.11`
+- `@crossmint/wallets-sdk`: `1.0.7`
 
 ## Setup
 1. Clone the repository and navigate to the project folder:
@@ -68,5 +73,18 @@ pnpm dev
 bun dev
 ```
 
+## Architecture
+
+This quickstart implements a **two-phase transaction model** using the V1 SDK's two-tier signer architecture:
+
+- **Recovery signer** (email OTP): High-security, used for wallet recovery and as fallback for signing
+- **Device signer** (auto-initialized): Low-friction, hardware-backed key for daily transactions
+
+**Transaction flow:**
+1. **Server** creates an unsigned transaction via `/api/send` using `wallet.send()` with `prepareOnly: true`
+2. **Client** signs the transaction with `wallet.approve()`, which triggers the appropriate signer
+
+The server never has access to private keys, maintaining a fully non-custodial security model.
+
 ## Using in production
-1. Create a [production API key](https://docs.crossmint.com/introduction/platform/api-keys/client-side).`
+1. Create a [production API key](https://docs.crossmint.com/introduction/platform/api-keys/client-side).

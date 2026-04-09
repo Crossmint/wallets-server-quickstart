@@ -41,9 +41,6 @@ export async function POST(request: NextRequest) {
       body.walletAddress,
       {
         chain: "base-sepolia",
-        signer: {
-          type: "email",
-        },
       }
     );
 
@@ -52,7 +49,7 @@ export async function POST(request: NextRequest) {
       body.token,
       body.amount,
       {
-        experimental_prepareOnly: true,
+        prepareOnly: true,
       }
     );
 
