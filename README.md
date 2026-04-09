@@ -1,5 +1,4 @@
 
-
 <div align="center">
 <img width="200" alt="Image" src="https://github.com/user-attachments/assets/8b617791-cd37-4a5a-8695-a7c9018b7c70" />
 <br>
@@ -15,76 +14,113 @@
 </div>
 
 ## Introduction
-Create and interact with Crossmint wallets creating all transactions on the server side and only using the client to sign with a non-custodial signer.
 
-This quickstart uses Crossmint Auth and uses your email as a recovery signer for your wallet, with a device signer auto-initialized for frictionless daily transactions.
+Headless TypeScript scripts demonstrating Crossmint wallets with **server signers** via `@crossmint/wallets-sdk`. No browser, no React — just Node.js.
+
+This quickstart uses the V1 SDK's two-tier signer architecture with server signers for both recovery and operational signing, ideal for backend services and AI agents.
 
 **Learn how to:**
-- Create a wallet with the V1 two-tier signer architecture (recovery + device)
-- View its balance for USDC
-- Create a send USDC transaction from the server
-- Sign a transaction with a non-custodial signer on the client
-- View recent transfer activity
+- Create a wallet with server recovery + server operational signer
+- View balances and fund with staging tokens
+- Transfer tokens to a recipient
+- View transfer activity history
+- List, add, and manage signers
+- Prepare-only transactions and approve them separately
+- Run the complete wallet lifecycle in one script
 
-## SDK Versions
-- `@crossmint/client-sdk-react-ui`: `4.0.11`
+## SDK Version
 - `@crossmint/wallets-sdk`: `1.0.7`
 
 ## Setup
-1. Clone the repository and navigate to the project folder:
+
+1. Clone the repository:
 ```bash
 git clone https://github.com/crossmint/wallets-server-quickstart.git && cd wallets-server-quickstart
 ```
 
-2. Install all dependencies:
+2. Install dependencies:
 ```bash
 npm install
-# or
-yarn install
-# or
-pnpm install
-# or
-bun install
 ```
 
-3. Set up the environment variables:
+3. Set up environment variables:
 ```bash
 cp .env.template .env
 ```
 
-4. Get a Crossmint client API key from [here](https://docs.crossmint.com/introduction/platform/api-keys/client-side) and add it to the `.env` file. Make sure your API key has the following scopes: `users.create`, `users.read`, `wallets.read`, `wallets.create`, `wallets:transactions.create`, `wallets:transactions.sign`, `wallets:balance.read`, `wallets.fund`.
+4. Fill in your `.env`:
+
+| Variable | Required | Notes |
+|----------|----------|-------|
+| `CROSSMINT_SERVER_API_KEY` | Yes | Server-side API key (`sk_...`). Get one [here](https://docs.crossmint.com/introduction/platform/api-keys/server-side). Scopes: `wallets.read`, `wallets.create`, `wallets:transactions.create`, `wallets:transactions.sign`, `wallets:balance.read`, `wallets.fund`. |
+| `RECOVERY_SIGNER_SECRET` | Yes | Secret for the recovery signer (any string) |
+| `WALLET_SIGNER_SECRET` | Yes | Secret for the wallet (operational) signer (any string) |
+| `CHAIN` | No | Default: `base-sepolia` |
+| `WALLET_ADDRESS` | Individual scripts only | Set after running `create-wallet`. Not needed for `full-flow`. |
+
+## Running
+
+### Full Flow (recommended)
+
+Run the complete wallet lifecycle in one execution:
+
 ```bash
-NEXT_PUBLIC_CROSSMINT_API_KEY=your_api_key
+npm run full-flow
 ```
 
-5. Get a Crossmint server API key from [here](https://docs.crossmint.com/introduction/platform/api-keys/server-side) and add it to the `.env` file. Make sure your API key has the following scopes: `wallets.read` and `wallets:transactions.create`.
+This creates a wallet, lists signers, funds it, checks balances, transfers tokens, loads activity, tests prepare-only + approve, and verifies wallet retrieval.
+
+### Individual Scripts
+
+For targeted testing, run individual scripts. Most require `WALLET_ADDRESS` to be set in `.env` (run `create-wallet` first).
+
 ```bash
-CROSSMINT_SERVER_API_KEY=your_api_key
+npm run create-wallet                                    # Create a new wallet
+npm run get-wallet                                       # Retrieve existing wallet
+npm run wallet-info                                      # Show wallet details + signers
+npm run balance                                          # Check balances
+npm run balance -- --fund                                # Fund with staging tokens first
+npm run transfer -- <recipient> [token] [amount]         # Send tokens
+npm run activity                                         # View transfer history
+npm run signers                                          # List registered signers
+npm run signers -- add-server <secret>                   # Add a server signer
+npm run signers -- use <locator>                         # Switch active signer
+npm run signers -- check-recovery                        # Check if recovery is needed
+npm run approval -- prepare <recipient> [token] [amount] # Prepare unsigned transaction
+npm run approval -- approve-tx <transactionId>           # Approve a transaction
+npm run approval -- approve-sig <signatureId>            # Approve a signature
 ```
 
-6. Run the development server:
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Snippet Map
+
+| # | File | Purpose |
+|---|------|---------|
+| 00 | `00-config.ts` | Shared SDK init, env var loading, `getExistingWallet()` helper |
+| 01 | `01-create-wallet.ts` | Create wallet with server recovery + server operational signer |
+| 02 | `02-get-wallet.ts` | Retrieve existing wallet by address |
+| 03 | `03-wallet-display.ts` | Show wallet details and registered signers |
+| 04 | `04-balance.ts` | Check balances, optionally fund with `--fund` |
+| 05 | `05-transfer.ts` | Send tokens to a recipient |
+| 06 | `06-activity.ts` | View successful transfer history |
+| 07 | `07-signers.ts` | List/add/use signers, check recovery |
+| 08 | `08-approval.ts` | Prepare-only transactions and approve them |
+| 09 | `09-full-flow.ts` | Complete lifecycle in one execution |
 
 ## Architecture
 
-This quickstart implements a **two-phase transaction model** using the V1 SDK's two-tier signer architecture:
+This quickstart uses **server signers** — deterministic key pairs derived from a secret string, managed entirely server-side. The V1 SDK's two-tier signer model provides:
 
-- **Recovery signer** (email OTP): High-security, used for wallet recovery and as fallback for signing
-- **Device signer** (auto-initialized): Low-friction, hardware-backed key for daily transactions
+- **Recovery signer** (`RECOVERY_SIGNER_SECRET`): High-security signer for wallet recovery
+- **Operational signer** (`WALLET_SIGNER_SECRET`): Day-to-day transaction signing
 
-**Transaction flow:**
-1. **Server** creates an unsigned transaction via `/api/send` using `wallet.send()` with `prepareOnly: true`
-2. **Client** signs the transaction with `wallet.approve()`, which triggers the appropriate signer
-
-The server never has access to private keys, maintaining a fully non-custodial security model.
+Both signers are server-type, meaning no browser or user interaction is required. This makes it ideal for:
+- Backend services and APIs
+- AI agents that need to manage wallets programmatically
+- Automated payment flows
+- Testing and development scripts
 
 ## Using in production
-1. Create a [production API key](https://docs.crossmint.com/introduction/platform/api-keys/client-side).
+
+1. Create a [production API key](https://docs.crossmint.com/introduction/platform/api-keys/server-side).
+2. Use strong, unique secrets for `RECOVERY_SIGNER_SECRET` and `WALLET_SIGNER_SECRET`.
+3. Store secrets securely (e.g., environment variables, secrets manager).
