@@ -3,15 +3,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "create-wallet": "tsx snippets/01-create-wallet.ts",
-    "get-wallet": "tsx snippets/02-get-wallet.ts",
-    "wallet-info": "tsx snippets/03-wallet-display.ts",
-    "balance": "tsx snippets/04-balance.ts",
-    "transfer": "tsx snippets/05-transfer.ts",
-    "activity": "tsx snippets/06-activity.ts",
-    "signers": "tsx snippets/07-signers.ts",
-    "approval": "tsx snippets/08-approval.ts",
-    "full-flow": "tsx snippets/09-full-flow.ts"
+    "create-wallet": "set -a && . ./.env && set +a && tsx snippets/01-create-wallet.ts",
+    "get-wallet": "set -a && . ./.env && set +a && tsx snippets/02-get-wallet.ts",
+    "wallet-info": "set -a && . ./.env && set +a && tsx snippets/03-wallet-display.ts",
+    "balance": "set -a && . ./.env && set +a && tsx snippets/04-balance.ts",
+    "transfer": "set -a && . ./.env && set +a && tsx snippets/05-transfer.ts",
+    "activity": "set -a && . ./.env && set +a && tsx snippets/06-activity.ts",
+    "signers": "set -a && . ./.env && set +a && tsx snippets/07-signers.ts",
+    "approval": "set -a && . ./.env && set +a && tsx snippets/08-approval.ts",
+    "full-flow": "set -a && . ./.env && set +a && tsx snippets/09-full-flow.ts"
   },
   "dependencies": {
     "@crossmint/wallets-sdk": "1.0.7"
