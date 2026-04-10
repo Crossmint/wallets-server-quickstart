@@ -6,8 +6,8 @@ async function main() {
   const amount = process.argv[4] ?? "1";
 
   if (!recipient) {
-    console.error("Usage: npm run transfer -- <recipient> [token] [amount]");
-    console.error("  Example: npm run transfer -- 0x1234...abcd usdxm 1");
+    console.error("Usage: pnpm transfer <recipient> [token] [amount]");
+    console.error("  Example: pnpm transfer 0x1234...abcd usdxm 1");
     process.exit(1);
   }
 

@@ -12,7 +12,7 @@ async function main() {
       const amount = process.argv[5] ?? "1";
 
       if (!recipient) {
-        console.error("Usage: npm run approval -- prepare <recipient> [token] [amount]");
+        console.error("Usage: pnpm approval prepare <recipient> [token] [amount]");
         process.exit(1);
       }
 
@@ -20,14 +20,14 @@ async function main() {
       const res = await wallet.send(recipient, token, amount, { prepareOnly: true });
       console.log("\nPrepared transaction:");
       console.log(JSON.stringify(res, null, 2));
-      console.log(`\nApprove with: npm run approval -- approve-tx ${res.transactionId}`);
+      console.log(`\nApprove with: pnpm approval approve-tx ${res.transactionId}`);
       break;
     }
 
     case "approve-tx": {
       const txId = process.argv[3];
       if (!txId) {
-        console.error("Usage: npm run approval -- approve-tx <transactionId>");
+        console.error("Usage: pnpm approval approve-tx <transactionId>");
         process.exit(1);
       }
       console.log(`Approving transaction ${txId}...`);
@@ -40,7 +40,7 @@ async function main() {
     case "approve-sig": {
       const sigId = process.argv[3];
       if (!sigId) {
-        console.error("Usage: npm run approval -- approve-sig <signatureId>");
+        console.error("Usage: pnpm approval approve-sig <signatureId>");
         process.exit(1);
       }
       console.log(`Approving signature ${sigId}...`);
@@ -53,6 +53,7 @@ async function main() {
     default:
       console.error(`Unknown action: ${action}`);
       console.error("Actions: prepare <recipient> [token] [amount], approve-tx <txId>, approve-sig <sigId>");
+      console.error("Example: pnpm approval prepare 0x1234...abcd usdxm 1");
       process.exit(1);
   }
 }

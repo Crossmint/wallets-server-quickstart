@@ -40,7 +40,7 @@ git clone https://github.com/crossmint/wallets-server-quickstart.git && cd walle
 
 2. Install dependencies:
 ```bash
-npm install
+pnpm install
 ```
 
 3. Set up environment variables:
@@ -65,7 +65,7 @@ cp .env.template .env
 Run the complete wallet lifecycle in one execution:
 
 ```bash
-npm run full-flow
+pnpm full-flow
 ```
 
 This creates a wallet, lists signers, funds it, checks balances, transfers tokens, loads activity, tests prepare-only + approve, and verifies wallet retrieval.
@@ -75,20 +75,20 @@ This creates a wallet, lists signers, funds it, checks balances, transfers token
 For targeted testing, run individual scripts. Most require `WALLET_ADDRESS` to be set in `.env` (run `create-wallet` first).
 
 ```bash
-npm run create-wallet                                    # Create a new wallet
-npm run get-wallet                                       # Retrieve existing wallet
-npm run wallet-info                                      # Show wallet details + signers
-npm run balance                                          # Check balances
-npm run balance -- --fund                                # Fund with staging tokens first
-npm run transfer -- <recipient> [token] [amount]         # Send tokens
-npm run activity                                         # View transfer history
-npm run signers                                          # List registered signers
-npm run signers -- add-server <secret>                   # Add a server signer
-npm run signers -- use <locator>                         # Switch active signer
-npm run signers -- check-recovery                        # Check if recovery is needed
-npm run approval -- prepare <recipient> [token] [amount] # Prepare unsigned transaction
-npm run approval -- approve-tx <transactionId>           # Approve a transaction
-npm run approval -- approve-sig <signatureId>            # Approve a signature
+pnpm create-wallet                                    # Create a new wallet
+pnpm get-wallet                                       # Retrieve existing wallet
+pnpm wallet-info                                      # Show wallet details + signers
+pnpm balance                                          # Check balances
+pnpm balance --fund                                   # Fund with staging tokens first
+pnpm transfer <recipient> [token] [amount]            # Send tokens
+pnpm activity                                         # View transfer history
+pnpm signers                                          # List registered signers
+pnpm signers add-server <secret>                      # Add a server signer
+pnpm signers use <locator>                            # Switch active signer
+pnpm signers check-recovery                           # Check if recovery is needed
+pnpm approval prepare <recipient> [token] [amount]    # Prepare unsigned transaction
+pnpm approval approve-tx <transactionId>              # Approve a transaction
+pnpm approval approve-sig <signatureId>               # Approve a signature
 ```
 
 ## Snippet Map

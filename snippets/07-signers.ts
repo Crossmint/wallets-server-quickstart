@@ -20,7 +20,7 @@ async function main() {
     case "add-server": {
       const secret = process.argv[3];
       if (!secret) {
-        console.error("Usage: npm run signers -- add-server <secret>");
+        console.error("Usage: pnpm signers add-server <secret>");
         process.exit(1);
       }
       console.log("Adding server signer...");
@@ -32,8 +32,8 @@ async function main() {
     case "use": {
       const locator = process.argv[3];
       if (!locator) {
-        console.error("Usage: npm run signers -- use <locator>");
-        console.error("  Example: npm run signers -- use server:0xabc...");
+        console.error("Usage: pnpm signers use <locator>");
+        console.error("  Example: pnpm signers use server:0xabc...");
         process.exit(1);
       }
       console.log(`Switching to signer: ${locator}`);
@@ -66,6 +66,7 @@ async function main() {
     default:
       console.error(`Unknown action: ${action}`);
       console.error("Actions: list, add-server <secret>, use <locator>, use-server [secret], check-recovery, recover");
+      console.error("Example: pnpm signers list");
       process.exit(1);
   }
 }
