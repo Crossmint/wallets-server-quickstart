@@ -17,6 +17,7 @@
     "@crossmint/wallets-sdk": "1.0.7"
   },
   "devDependencies": {
+    "@types/node": "^25.5.2",
     "tsx": "^4.19.4",
     "typescript": "^5.7.3"
   }

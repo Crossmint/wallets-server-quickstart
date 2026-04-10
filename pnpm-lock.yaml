@@ -12,6 +12,9 @@ importers:
         specifier: 1.0.7
         version: 1.0.7(@solana/web3.js@1.98.4(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@6.0.6))(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@6.0.6)(zod@3.22.4)
     devDependencies:
+      '@types/node':
+        specifier: ^25.5.2
+        version: 25.5.2
       tsx:
         specifier: ^4.19.4
         version: 4.21.0
@@ -811,7 +814,7 @@ snapshots:
 
   '@types/connect@3.4.38':
     dependencies:
-      '@types/node': 12.20.55
+      '@types/node': 25.5.2
 
   '@types/node@12.20.55': {}
 
@@ -823,7 +826,7 @@ snapshots:
 
   '@types/ws@7.4.7':
     dependencies:
-      '@types/node': 12.20.55
+      '@types/node': 25.5.2
 
   '@types/ws@8.18.1':
     dependencies:
